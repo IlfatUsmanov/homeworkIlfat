@@ -1,40 +1,39 @@
-sales = {
-    "Понедельник": [("капучино", 120, 14), ("латте", 150, 9), ("чай", 60, 21)],
-    "Вторник":     [("капучино", 120, 8),  ("эспрессо", 90, 17), ("чай", 60, 12)],
-    "Среда":       [("латте", 150, 11), ("эспрессо", 90, 6), ("какао", 110, 13)],
-    "Четверг":     [("капучино", 120, 16), ("латте", 150, 7), ("чай", 60, 18)],
-    "Пятница":     [("капучино", 120, 10), ("эспрессо", 90, 21), ("какао", 110, 9)],
-}
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
 
-CASES = {
-    "Понедельник": "Понедельника",
-    "Вторник":     "Вторника",
-    "Среда":       "Среды",
-    "Четверг":     "Четверга",
-    "Пятница":     "Пятницы",
-}
+    def __repr__(self):
+        return f"Point({self.x}, {self.y})"
 
+    def move(self, dx, dy):
+        self.x += dx
+        self.y += dy
 
-def calculate_total(day):
-    total = 0
-    for name, price, quantity in day:
-        total += price * quantity
-    return total
+class Line:
+    def __init__(self, start, end):
+        self.start = start
+        self.end = end
 
+    def __repr__(self):
+        return f"Line({self.start}, {self.end})"
 
-def find_best(day):
-    best = ""
-    count = 0
-    for name, price, quantity in day:
-        if quantity > count:
-            count = quantity
-            best = name
-    return best
+    def move(self, dx, dy):
+        self.start.move(dx, dy)
+        self.end.move(dx, dy)
+
+    def length(self):
+        return ((self.end.x - self.start.x) ** 2 + (
+                self.end.y - self.start.y) ** 2) ** (1 / 2)
 
 
-for day, day_sales in sales.items():
-    total = calculate_total(day_sales)
-    print(day + ":", "выручка", total)
+s = Point(0, 0)
+e = Point(3, 4)
+l = Line(s, e)
 
-    best = find_best(day_sales)
-    print("Хит " + CASES[day] + ":", best)
+print(l)
+print(l.length())
+
+l.move(1, 1)
+print(s)
+print(l.length())
